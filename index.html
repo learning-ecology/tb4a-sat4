@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Forms & Personal Space — Fun English Lesson</title>
+<style>
+  :root{
+    --pink:#ff5c8a; --purple:#8b5cf6; --blue:#3b9dff; --green:#38d39f;
+    --yellow:#ffcf3f; --orange:#ff924c; --red:#ff5252; --cream:#fff7ef;
+    --ink:#2d2350; --soft:#fff;
+    --shadow:0 8px 0 rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0; font-family:'Comic Sans MS','Baloo 2','Segoe UI',system-ui,sans-serif;
+    font-size:20px; color:var(--ink); line-height:1.5;
+    background:linear-gradient(135deg,#ffe3ef 0%,#e6f0ff 50%,#e6fff4 100%);
+    min-height:100vh;
+  }
+  h1,h2,h3{margin:.2em 0;line-height:1.2;}
+  h1{font-size:2.4rem;} h2{font-size:2rem;} h3{font-size:1.4rem;}
+  p{font-size:20px;}
+  button{font-family:inherit;font-size:20px;cursor:pointer;}
+
+  /* ---------- Top bar ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    color:#fff;padding:10px 14px;box-shadow:0 4px 12px rgba(0,0,0,.15);
+  }
+  .topline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;}
+  .brand{font-size:1.5rem;font-weight:bold;display:flex;align-items:center;gap:8px;}
+  .score-badge{
+    background:#fff;color:var(--purple);border-radius:30px;padding:6px 16px;font-weight:bold;
+    display:flex;align-items:center;gap:6px;font-size:1.2rem;box-shadow:var(--shadow);
+  }
+  nav{display:flex;gap:8px;overflow-x:auto;padding:10px 4px 2px;scrollbar-width:thin;}
+  nav button{
+    white-space:nowrap;border:none;border-radius:30px;padding:8px 16px;
+    background:rgba(255,255,255,.25);color:#fff;font-size:18px;transition:.2s;
+  }
+  nav button:hover{background:rgba(255,255,255,.45);}
+  nav button.active{background:#fff;color:var(--purple);font-weight:bold;box-shadow:var(--shadow);}
+  .progress-wrap{background:rgba(255,255,255,.3);height:16px;border-radius:20px;margin-top:8px;overflow:hidden;}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--green));transition:width .5s ease;border-radius:20px;}
+
+  /* ---------- Layout ---------- */
+  main{max-width:960px;margin:0 auto;padding:18px;}
+  .section{display:none;animation:pop .5s ease;}
+  .section.visible{display:block;}
+  @keyframes pop{0%{opacity:0;transform:translateY(30px) scale(.98);}100%{opacity:1;transform:none;}}
+  .card{
+    background:var(--soft);border-radius:24px;padding:22px;margin:16px 0;
+    box-shadow:0 10px 24px rgba(120,80,200,.15);border:4px solid #fff;
+  }
+  .section-title{
+    display:inline-block;background:var(--yellow);color:var(--ink);
+    padding:6px 22px;border-radius:40px;box-shadow:var(--shadow);margin-bottom:6px;
+  }
+  .pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:16px;font-weight:bold;color:#fff;}
+  .pill.noun{background:var(--blue);} .pill.adj{background:var(--green);}
+  .pill.verb{background:var(--orange);} .pill.adv{background:var(--purple);} .pill.phrase{background:var(--pink);}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    border:none;border-radius:40px;padding:14px 30px;font-weight:bold;color:#fff;
+    background:linear-gradient(90deg,var(--green),var(--blue));box-shadow:var(--shadow);
+    transition:transform .1s;font-size:22px;margin:6px 4px;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 4px 0 rgba(0,0,0,.12);}
+  .btn.pink{background:linear-gradient(90deg,var(--pink),var(--purple));}
+  .btn.orange{background:linear-gradient(90deg,var(--orange),var(--yellow));color:var(--ink);}
+  .btn.small{padding:8px 18px;font-size:18px;}
+  .speak-btn{
+    border:none;background:var(--blue);color:#fff;border-radius:50%;width:52px;height:52px;
+    font-size:24px;box-shadow:var(--shadow);vertical-align:middle;
+  }
+  .speak-btn:active{transform:translateY(3px);}
+
+  /* ---------- Vocabulary cards ---------- */
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+  .vocab{background:var(--cream);border-radius:20px;padding:16px;text-align:center;border:3px dashed var(--purple);}
+  .vocab .emoji{font-size:3.4rem;display:block;}
+  .vocab .word{font-size:1.5rem;font-weight:bold;color:var(--purple);}
+  .ipa{color:var(--orange);font-style:italic;font-size:18px;}
+  .vn{color:var(--green);font-weight:bold;}
+  .ex{font-style:italic;color:#555;font-size:18px;}
+
+  /* ---------- Flashcards ---------- */
+  .flip-wrap{perspective:1000px;max-width:340px;margin:0 auto;}
+  .flip{position:relative;width:100%;height:300px;transition:transform .6s;transform-style:preserve-3d;cursor:pointer;}
+  .flip.flipped{transform:rotateY(180deg);}
+  .flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;box-shadow:var(--shadow);}
+  .flip .front{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;}
+  .flip .back{background:linear-gradient(135deg,var(--green),var(--yellow));color:var(--ink);transform:rotateY(180deg);}
+  .flip .emoji{font-size:5rem;}
+
+  /* ---------- Interactive answers ---------- */
+  .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 18px;border-radius:16px;
+    border:3px solid var(--purple);background:#fff;color:var(--ink);font-size:20px;transition:.15s;}
+  .opt:hover{background:#f3ecff;}
+  .opt.correct{background:var(--green);color:#fff;border-color:var(--green);}
+  .opt.wrong{background:var(--red);color:#fff;border-color:var(--red);}
+  .feedback{font-weight:bold;font-size:22px;margin-top:10px;min-height:28px;}
+  .feedback.ok{color:var(--green);} .feedback.no{color:var(--red);}
+  input[type=text]{font-size:20px;padding:10px 14px;border:3px solid var(--purple);border-radius:14px;font-family:inherit;}
+  select{font-size:20px;padding:8px;border:3px solid var(--purple);border-radius:12px;font-family:inherit;}
+
+  /* ---------- Matching / drag ---------- */
+  .match-cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+  .match-col{flex:1;min-width:200px;}
+  .drag-item,.drop-zone{padding:12px 16px;border-radius:16px;margin:8px 0;font-weight:bold;text-align:center;}
+  .drag-item{background:var(--yellow);cursor:grab;box-shadow:var(--shadow);}
+  .drag-item.dragging{opacity:.5;}
+  .drop-zone{background:#fff;border:3px dashed var(--blue);min-height:54px;color:#888;}
+  .drop-zone.filled{background:var(--green);color:#fff;border-style:solid;}
+  .drop-zone.over{background:#eaf5ff;}
+
+  /* ---------- Timeline ---------- */
+  .timeline{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#e6f0ff,#e6fff4);
+    border-radius:20px;padding:20px;position:relative;flex-wrap:wrap;gap:10px;}
+  .tl-point{text-align:center;flex:1;min-width:120px;}
+  .tl-dot{width:26px;height:26px;border-radius:50%;background:var(--pink);margin:0 auto 6px;box-shadow:var(--shadow);}
+
+  /* ---------- Wheel ---------- */
+  #wheel{transition:transform 4s cubic-bezier(.17,.67,.16,.99);}
+  .wheel-wrap{position:relative;width:300px;max-width:80vw;margin:0 auto;}
+  .wheel-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:2.4rem;z-index:2;}
+
+  /* ---------- Certificate ---------- */
+  .cert{background:linear-gradient(135deg,#fffbe6,#fff);border:10px double var(--orange);border-radius:20px;
+    padding:30px;text-align:center;box-shadow:var(--shadow);}
+  .cert h2{color:var(--pink);} .cert .name{font-size:2.4rem;color:var(--purple);border-bottom:4px dotted var(--purple);display:inline-block;padding:0 20px;}
+  .cert .seal{font-size:4rem;}
+
+  .confetti{position:fixed;top:-10px;width:12px;height:12px;z-index:999;pointer-events:none;border-radius:2px;}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);}}
+
+  footer{text-align:center;padding:24px;color:var(--ink);font-size:18px;background:rgba(255,255,255,.5);margin-top:20px;}
+  .hint{font-size:17px;color:#777;}
+  .big-emoji{font-size:4rem;}
+  .center{text-align:center;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .star-pop{animation:star .6s ease;}
+  @keyframes star{0%{transform:scale(0);}60%{transform:scale(1.4);}100%{transform:scale(1);}}
+  @media(max-width:600px){h1{font-size:1.8rem;}h2{font-size:1.5rem;}body{font-size:19px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topline">
+    <div class="brand">🌈 Future Forms Fun!</div>
+    <div class="score-badge">⭐ <span id="score">0</span> points</div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+</header>
+
+<main>
+
+<!-- 1. INTRO -->
+<section class="section visible" id="s-intro">
+  <div class="card center">
+    <div class="big-emoji">🚀🗓️🧍‍♂️↔️🧍‍♀️</div>
+    <h1>Future Forms & Personal Space</h1>
+    <p style="font-size:22px">Hello, superstar! Today we will talk about the <b>future</b> and how to be <b>polite</b> with people around us. 🎉</p>
+    <div class="card" style="background:var(--cream);text-align:left">
+      <h3>🎯 What will you learn?</h3>
+      <ul>
+        <li>Talk about the future: <i>will</i>, <i>going to</i>, and more.</li>
+        <li>New words about <b>personal space</b> and being polite.</li>
+        <li>Read, listen, speak and write about your plans!</li>
+      </ul>
+    </div>
+    <button class="btn pink" onclick="startLesson()">▶ Start Lesson</button>
+  </div>
+</section>
+
+<!-- 2. WARM-UP -->
+<section class="section" id="s-warmup">
+  <span class="section-title"><h2>🔥 Warm-up: Guess the Future!</h2></span>
+  <div class="card">
+    <p>Look at each picture. What do you think will happen? Tap your guess!</p>
+    <div id="warmup-quiz"></div>
+    <p class="feedback" id="warmup-fb"></p>
+  </div>
+</section>
+
+<!-- 3. VOCABULARY -->
+<section class="section" id="s-vocab">
+  <span class="section-title"><h2>📚 Vocabulary</h2></span>
+
+  <div class="card">
+    <h3>1️⃣ Presentation — Meet the words</h3>
+    <p class="hint">Tap the blue 🔊 button to hear each word.</p>
+    <div class="vocab-grid" id="vocab-grid"></div>
+  </div>
+
+  <div class="card">
+    <h3>2️⃣ Practice A — Matching (drag & drop)</h3>
+    <p>Drag each word to its picture.</p>
+    <div class="match-cols">
+      <div class="match-col" id="drag-source"></div>
+      <div class="match-col" id="drop-target"></div>
+    </div>
+    <p class="feedback" id="match-fb"></p>
+    <button class="btn orange small" onclick="resetMatch()">🔄 Try again</button>
+  </div>
+
+  <div class="card">
+    <h3>3️⃣ Practice B — Multiple choice</h3>
+    <div id="vocab-mc"></div>
+  </div>
+
+  <div class="card">
+    <h3>4️⃣ Practice C — Gap-fill & Listening</h3>
+    <div id="vocab-gap"></div>
+  </div>
+
+  <div class="card">
+    <h3>5️⃣ Production — Your turn! 🗣️</h3>
+    <p>Finish this sentence about YOU. Type it, then press "Say it".</p>
+    <p><b>"When the bus is crowded, I feel ______ because ______."</b></p>
+    <input type="text" id="vocab-prod" size="30" placeholder="type here..."/>
+    <button class="btn small" onclick="speak(document.getElementById('vocab-prod').value||'Please type your sentence')">🔊 Say it</button>
+    <button class="btn small orange" onclick="award(5,'vocab-prod-fb','Great sentence! ⭐')">✅ Done</button>
+    <p class="feedback" id="vocab-prod-fb"></p>
+  </div>
+</section>
+
+<!-- 4. FLASHCARDS -->
+<section class="section" id="s-flash">
+  <span class="section-title"><h2>🃏 Flashcards</h2></span>
+  <div class="card center">
+    <p>Tap the card to flip it. Use the arrows to move.</p>
+    <div class="flip-wrap">
+      <div class="flip" id="flip" onclick="flipCard()">
+        <div class="face front"><span class="emoji" id="fc-emoji">🧍</span><h2 id="fc-word">word</h2><button class="speak-btn" onclick="event.stopPropagation();speak(document.getElementById('fc-word').innerText)">🔊</button></div>
+        <div class="face back"><p id="fc-def" style="font-weight:bold"></p><p class="vn" id="fc-vn"></p></div>
+      </div>
+    </div>
+    <div class="row center" style="justify-content:center;margin-top:14px">
+      <button class="btn small" onclick="prevCard()">⬅ Back</button>
+      <span id="fc-count">1 / 13</span>
+      <button class="btn small" onclick="nextCard()">Next ➡</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. GRAMMAR -->
+<section class="section" id="s-grammar">
+  <span class="section-title"><h2>🧠 Grammar: Talking about the Future</h2></span>
+
+  <div class="card">
+    <h3>1️⃣ Presentation</h3>
+    <p>There are different ways to talk about the future. Look! 👀</p>
+    <div class="card" style="background:#eef6ff">
+      <p>🗓️ <b>Present continuous</b> — a plan we arranged: <br><i>"I <b>'m doing</b> an audition tomorrow."</i> <button class="speak-btn" onclick="speak(\"I'm doing an audition tomorrow.\")">🔊</button></p>
+    </div>
+    <div class="card" style="background:#eefaf1">
+      <p>🚆 <b>Present simple</b> — a timetable / schedule: <br><i>"The train <b>leaves</b> at 15:30."</i> <button class="speak-btn" onclick="speak('The train leaves at 15:30.')">🔊</button></p>
+    </div>
+    <div class="card" style="background:#fff4e6">
+      <p>🎒 <b>Be going to</b> — a plan or intention: <br><i>"She <b>'s going to</b> travel around Europe."</i> <button class="speak-btn" onclick="speak(\"She's going to travel around Europe.\")">🔊</button></p>
+    </div>
+    <div class="card" style="background:#fdeef6">
+      <p>🔮 <b>Will / won't</b> — a prediction: <br><i>"That <b>'ll</b> be amazing!"</i> <button class="speak-btn" onclick="speak(\"That will be amazing!\")">🔊</button></p>
+    </div>
+    <div class="card" style="background:#f1eeff">
+      <p>🎯 <b>How sure?</b> Use <b>definitely</b> (100%), <b>probably</b> (80%), <b>likely to</b> (70%): <br><i>"She'll <b>definitely</b> call."</i> · <i>"It's <b>likely to</b> be cold."</i> <button class="speak-btn" onclick="speak(\"She will definitely call. It is likely to be cold.\")">🔊</button></p>
+    </div>
+
+    <h3>How sure am I? — a certainty line</h3>
+    <div class="timeline">
+      <div class="tl-point"><div class="tl-dot" style="background:var(--green)"></div><b>definitely</b><br>100% ✅</div>
+      <div class="tl-point"><div class="tl-dot" style="background:var(--blue)"></div><b>probably</b><br>~80%</div>
+      <div class="tl-point"><div class="tl-dot" style="background:var(--orange)"></div><b>likely to</b><br>~70%</div>
+      <div class="tl-point"><div class="tl-dot" style="background:var(--red)"></div><b>won't</b><br>0% ❌</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2️⃣ Controlled Practice A — Multiple choice</h3>
+    <div id="gram-mc"></div>
+  </div>
+
+  <div class="card">
+    <h3>3️⃣ Controlled Practice B — Gap-fill</h3>
+    <div id="gram-gap"></div>
+  </div>
+
+  <div class="card">
+    <h3>4️⃣ Controlled Practice C — Sentence building</h3>
+    <p>Tap the words in the right order to build a sentence.</p>
+    <div id="build-area"></div>
+    <p><b>Your sentence:</b> <span id="build-out" style="color:var(--purple)"></span></p>
+    <button class="btn small orange" onclick="checkBuild()">✅ Check</button>
+    <button class="btn small" onclick="resetBuild()">🔄 Reset</button>
+    <p class="feedback" id="build-fb"></p>
+  </div>
+
+  <div class="card">
+    <h3>5️⃣ Controlled Practice D — Fix the mistake</h3>
+    <div id="gram-err"></div>
+  </div>
+
+  <div class="card">
+    <h3>6️⃣ Production — Speaking & Writing about YOU 🌟</h3>
+    <p>Write two plans for your weekend using <b>going to</b> and <b>will</b>.</p>
+    <textarea id="gram-prod" rows="3" style="width:100%;font-size:20px;border:3px solid var(--purple);border-radius:14px;padding:10px;font-family:inherit" placeholder="This weekend I am going to... I think I will..."></textarea>
+    <div class="row">
+      <button class="btn small" onclick="speak(document.getElementById('gram-prod').value||'Please write your plans')">🔊 Read it aloud</button>
+      <button class="btn small orange" onclick="award(5,'gram-prod-fb','Awesome plans! ⭐')">✅ Done</button>
+    </div>
+    <p class="feedback" id="gram-prod-fb"></p>
+  </div>
+</section>
+
+<!-- 6. READING -->
+<section class="section" id="s-reading">
+  <span class="section-title"><h2>📖 Reading</h2></span>
+  <div class="card">
+    <div class="row"><h3>Maya's Big Trip</h3><button class="speak-btn" onclick="speak(readingText)">🔊</button></div>
+    <p id="reading-text" style="background:var(--cream);padding:16px;border-radius:16px"></p>
+    <p class="hint">💡 Word help: <b>abroad</b> = in another country · <b>queue</b> = a line of people · <b>polite</b> = kind and respectful.</p>
+    <h3>Comprehension questions</h3>
+    <div id="reading-q"></div>
+  </div>
+</section>
+
+<!-- 7. LISTENING -->
+<section class="section" id="s-listening">
+  <span class="section-title"><h2>🎧 Listening</h2></span>
+  <div class="card">
+    <p>Press play and listen carefully. You can listen again! 🔁</p>
+    <button class="btn" onclick="speak(listeningText)">▶ Play audio</button>
+    <button class="btn orange small" onclick="speak(listeningText,0.85)">🐢 Slower</button>
+    <h3>Listen and answer</h3>
+    <div id="listen-q"></div>
+  </div>
+</section>
+
+<!-- 8. SPEAKING -->
+<section class="section" id="s-speaking">
+  <span class="section-title"><h2>🗣️ Speaking Practice</h2></span>
+  <div class="card">
+    <h3>Repeat after me!</h3>
+    <p>Press 🔊 to hear the sentence, then say it out loud like a superstar!</p>
+    <div id="speak-list"></div>
+  </div>
+  <div class="card">
+    <h3>Roll & Talk 🎲</h3>
+    <p>Press the button to get a question. Talk for 10 seconds!</p>
+    <button class="btn pink" onclick="rollTalk()">🎲 Give me a question</button>
+    <div class="card center" id="talk-card" style="background:var(--cream);display:none">
+      <p class="big-emoji" id="talk-emoji">💬</p>
+      <p style="font-size:24px" id="talk-q"></p>
+      <button class="speak-btn" onclick="speak(document.getElementById('talk-q').innerText)">🔊</button>
+    </div>
+  </div>
+</section>
+
+<!-- 9. WRITING -->
+<section class="section" id="s-writing">
+  <span class="section-title"><h2>✍️ Writing Practice</h2></span>
+  <div class="card">
+    <h3>My Future Postcard 💌</h3>
+    <p>Fill in the blanks to write a postcard about a future trip.</p>
+    <p style="background:var(--cream);padding:16px;border-radius:16px;line-height:2.2">
+      Dear Grandma,<br>
+      Next month I am going to travel to
+      <input type="text" id="w1" size="10" placeholder="a country"/>.
+      The plane leaves at
+      <input type="text" id="w2" size="6" placeholder="time"/>.
+      I think it will be
+      <input type="text" id="w3" size="10" placeholder="adjective"/>!
+      I will definitely be
+      <input type="text" id="w4" size="10" placeholder="feeling"/>.
+      <br>Love, <input type="text" id="w5" size="10" placeholder="your name"/>
+    </p>
+    <button class="btn" onclick="readPostcard()">🔊 Read my postcard</button>
+    <button class="btn orange small" onclick="award(5,'write-fb','Beautiful postcard! ⭐')">✅ Done</button>
+    <p class="feedback" id="write-fb"></p>
+  </div>
+</section>
+
+<!-- 10. REVIEW GAMES -->
+<section class="section" id="s-games">
+  <span class="section-title"><h2>🎮 Review Games</h2></span>
+
+  <div class="card">
+    <h3>🎡 Spin the Wheel</h3>
+    <p>Spin the wheel and answer the question you land on!</p>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">🔻</div>
+      <svg id="wheel" viewBox="0 0 200 200" width="300" height="300"></svg>
+    </div>
+    <div class="center"><button class="btn pink" onclick="spinWheel()">🎡 SPIN!</button></div>
+    <div class="card center" id="wheel-q" style="background:var(--cream);display:none"></div>
+  </div>
+
+  <div class="card">
+    <h3>🧠 Memory Challenge</h3>
+    <p>Find the matching pairs: word ↔ Vietnamese meaning.</p>
+    <div id="memory" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div>
+    <p class="feedback" id="memory-fb"></p>
+    <button class="btn orange small" onclick="buildMemory()">🔄 New game</button>
+  </div>
+</section>
+
+<!-- 11. FINAL ASSESSMENT -->
+<section class="section" id="s-test">
+  <span class="section-title"><h2>🏁 Final Assessment</h2></span>
+  <div class="card">
+    <p>Show what you know! Answer all the questions. 💪</p>
+    <div id="test-area"></div>
+    <button class="btn pink" onclick="gradeTest()">✅ Check my answers</button>
+    <div class="card center" id="test-result" style="display:none;background:var(--cream)"></div>
+  </div>
+</section>
+
+<!-- 12. CERTIFICATE -->
+<section class="section" id="s-cert">
+  <span class="section-title"><h2>🏆 Your Certificate</h2></span>
+  <div class="card">
+    <p>Type your name to make your certificate!</p>
+    <input type="text" id="cert-name" size="20" placeholder="Your name"/>
+    <button class="btn pink" onclick="makeCert()">🎉 Make my certificate</button>
+    <div class="cert" id="cert-box" style="display:none;margin-top:16px">
+      <div class="seal">🏅</div>
+      <h2>Certificate of Achievement</h2>
+      <p>This certificate is proudly given to</p>
+      <div class="name" id="cert-show">—</div>
+      <p>for finishing the lesson<br><b>Future Forms & Personal Space</b></p>
+      <p>Score: <b><span id="cert-score">0</span> points</b> · Progress: <b><span id="cert-prog">0</span>%</b></p>
+      <p id="cert-stars" style="font-size:2rem"></p>
+      <p class="hint">Teacher: Lê Quốc Thông · 📞 0961 923 983</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13. SUMMARY -->
+<section class="section" id="s-summary">
+  <span class="section-title"><h2>📝 Lesson Summary</h2></span>
+  <div class="card">
+    <h3>⭐ Words we learned</h3>
+    <p id="sum-vocab"></p>
+    <h3>🧠 Grammar we learned</h3>
+    <ul>
+      <li><b>Present continuous</b> for arrangements — <i>I'm doing an audition tomorrow.</i></li>
+      <li><b>Present simple</b> for timetables — <i>The train leaves at 15:30.</i></li>
+      <li><b>Be going to</b> for plans — <i>She's going to travel around Europe.</i></li>
+      <li><b>Will / won't</b> for predictions — <i>That'll be amazing.</i></li>
+      <li><b>Definitely / probably / likely to</b> for how sure we are.</li>
+    </ul>
+    <h3>🔑 Key sentences</h3>
+    <ul>
+      <li>Please give me some personal space. 🧍↔️🧍</li>
+      <li>We wait politely in the queue. 🚶‍♂️🚶‍♀️</li>
+      <li>Next year I'm going to travel abroad. ✈️</li>
+    </ul>
+    <div class="center">
+      <p class="big-emoji">🎉🌟🎈</p>
+      <h2>You did it! Well done, superstar!</h2>
+      <button class="btn pink" onclick="show('s-cert')">🏆 See my certificate</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><b>Bài học được thiết kế bởi Thầy Lê Quốc Thông</b></p>
+  <p>📞 Contact: 0961 923 983</p>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const VOCAB = [
+  {w:"personal space",e:"🧍↔️🧍",ipa:"/ˈpɜː.sən.əl speɪs/",pos:"noun",def:"the comfortable distance around a person",vn:"không gian riêng",ex:"Please give me some personal space."},
+  {w:"crowded",e:"👨‍👩‍👧‍👦🏙️",ipa:"/ˈkraʊ.dɪd/",pos:"adj",def:"full of people",vn:"đông đúc",ex:"The bus is very crowded today."},
+  {w:"queue",e:"🚶‍♂️🚶‍♀️🚶",ipa:"/kjuː/",pos:"noun",def:"a line of people waiting",vn:"hàng, xếp hàng",ex:"We stand in a queue for the bus."},
+  {w:"distance",e:"📏",ipa:"/ˈdɪs.təns/",pos:"noun",def:"the space between people or things",vn:"khoảng cách",ex:"Keep a safe distance from the road."},
+  {w:"close",e:"🤝",ipa:"/kləʊs/",pos:"adj",def:"near someone or something",vn:"gần",ex:"The shop is close to my house."},
+  {w:"comfortable",e:"😌🛋️",ipa:"/ˈkʌmf.tə.bəl/",pos:"adj",def:"feeling relaxed and nice",vn:"thoải mái",ex:"This chair is very comfortable."},
+  {w:"uncomfortable",e:"😣",ipa:"/ʌnˈkʌmf.tə.bəl/",pos:"adj",def:"not feeling relaxed",vn:"không thoải mái",ex:"I feel uncomfortable in a big crowd."},
+  {w:"respect",e:"🙏",ipa:"/rɪˈspekt/",pos:"verb",def:"to care about other people's feelings",vn:"tôn trọng",ex:"We respect our teacher and friends."},
+  {w:"move back",e:"⬅️🚶",ipa:"/muːv bæk/",pos:"phrase",def:"to move farther away",vn:"lùi lại",ex:"Please move back a little, thank you."},
+  {w:"come closer",e:"➡️🚶",ipa:"/kʌm ˈkləʊ.sər/",pos:"phrase",def:"to move nearer",vn:"lại gần hơn",ex:"Come closer so you can see the picture."},
+  {w:"stranger",e:"🧑❓",ipa:"/ˈstreɪn.dʒər/",pos:"noun",def:"someone you do not know",vn:"người lạ",ex:"Do not talk to a stranger alone."},
+  {w:"polite",e:"🙇",ipa:"/pəˈlaɪt/",pos:"adj",def:"showing respect for other people",vn:"lịch sự",ex:"She is very polite and says thank you."},
+  {w:"abroad",e:"✈️🌍",ipa:"/əˈbrɔːd/",pos:"adv",def:"in or to another country",vn:"ở nước ngoài",ex:"They travel abroad every summer."}
+];
+
+const readingText = "Maya is very happy today. Next month, she is going to travel abroad with her family. Their plane leaves at seven o'clock in the morning. At the airport, there are many people, so it is very crowded. Maya waits in a long queue. A stranger stands too close to her, so Maya politely says, 'Please move back a little.' The man smiles and gives her some personal space. Maya feels comfortable again. 'This trip will definitely be amazing!' she says.";
+
+const listeningText = "Hello! My name is Tom. Tomorrow I am doing a swimming test at school. The test starts at nine o'clock. I think I will probably feel nervous, but my teacher says I will definitely do well. After the test, my family is going to have a picnic in the park. It is likely to be sunny. I can't wait!";
+
+/* ============ NAV / STATE ============ */
+const SECTIONS = [
+  ["s-intro","🏠 Start"],["s-warmup","🔥 Warm-up"],["s-vocab","📚 Vocab"],["s-flash","🃏 Cards"],
+  ["s-grammar","🧠 Grammar"],["s-reading","📖 Read"],["s-listening","🎧 Listen"],["s-speaking","🗣️ Speak"],
+  ["s-writing","✍️ Write"],["s-games","🎮 Games"],["s-test","🏁 Test"],["s-cert","🏆 Cert"],["s-summary","📝 Summary"]
+];
+let score=0; const visited=new Set();
+
+function buildNav(){
+  const nav=document.getElementById('nav');
+  SECTIONS.forEach(([id,label])=>{
+    const b=document.createElement('button');
+    b.textContent=label; b.dataset.id=id; b.onclick=()=>show(id);
+    nav.appendChild(b);
+  });
+}
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  visited.add(id); updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateProgress(){
+  const pct=Math.round(visited.size/SECTIONS.length*100);
+  document.getElementById('progress').style.width=pct+"%";
+}
+function startLesson(){show('s-warmup');}
+
+/* ============ SCORING ============ */
+function addScore(n){
+  score+=n; const el=document.getElementById('score');
+  el.textContent=score; el.parentElement.classList.remove('star-pop');
+  void el.offsetWidth; el.parentElement.classList.add('star-pop');
+}
+function award(n,fbId,msg){
+  const fb=document.getElementById(fbId);
+  if(fb.dataset.done){fb.textContent="You already got points here! 😊";return;}
+  fb.dataset.done="1"; fb.className="feedback ok"; fb.textContent=msg;
+  addScore(n); confetti();
+}
+
+/* ============ SPEECH ============ */
+let voice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  const prefer=["Google UK English Female","Google US English","Samantha","Karen","Serena","Google UK English Male","Microsoft Zira","Daniel"];
+  for(const name of prefer){const f=vs.find(v=>v.name===name);if(f){voice=f;return;}}
+  voice=vs.find(v=>v.lang&&v.lang.startsWith('en')&&/female|natural|google|samantha/i.test(v.name))||vs.find(v=>v.lang&&v.lang.startsWith('en'))||vs[0];
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}
+function speak(text,rate){
+  if(!('speechSynthesis' in window)){return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  if(voice)u.voice=voice;
+  u.rate=rate||0.95; u.pitch=1.05; u.lang='en-GB';
+  speechSynthesis.speak(u);
+}
+
+/* ============ CONFETTI ============ */
+function confetti(){
+  const colors=['#ff5c8a','#8b5cf6','#3b9dff','#38d39f','#ffcf3f','#ff924c'];
+  for(let i=0;i<28;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[i%colors.length];
+    c.style.animation=`fall ${1+Math.random()*1.5}s linear forwards`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2600);
+  }
+}
+
+/* ============ MULTIPLE CHOICE HELPER ============ */
+function mcBlock(container,items){
+  const box=document.getElementById(container);
+  items.forEach((it,qi)=>{
+    const q=document.createElement('div');q.className='card';q.style.background='#faf7ff';
+    q.innerHTML=`<p><b>${qi+1}. ${it.q}</b> ${it.say?`<button class="speak-btn" onclick="speak(\`${it.say}\`)">🔊</button>`:''}</p>`;
+    it.opts.forEach((o,oi)=>{
+      const btn=document.createElement('button');btn.className='opt';btn.textContent=o;
+      btn.onclick=()=>{
+        if(q.dataset.done)return;
+        if(oi===it.a){btn.classList.add('correct');q.dataset.done=1;addScore(2);confetti();fb('✅ Correct! '+ (it.why||''),true);}
+        else{btn.classList.add('wrong');fb('❌ Try again!',false);}
+      };
+      q.appendChild(btn);
+    });
+    const f=document.createElement('p');f.className='feedback';q.appendChild(f);
+    function fb(t,ok){f.textContent=t;f.className='feedback '+(ok?'ok':'no');}
+    box.appendChild(q);
+  });
+}
+
+/* ============ WARM-UP ============ */
+mcBlock('warmup-quiz',[
+  {q:"🌧️☁️ Look at the dark clouds. What will happen?",opts:["It will rain.","It leaves at 3pm.","I am reading."],a:0,why:"Dark clouds → a prediction with 'will'."},
+  {q:"🎂🎈 It is your friend's birthday tomorrow. What is she going to do?",opts:["She left already.","She is going to have a party.","The train is crowded."],a:1,why:"A plan → 'going to'."},
+  {q:"🚆🕒 The clock says 15:30 and it's the train time. Which is right?",opts:["The train leaves at 15:30.","The train will maybe.","I go to travel."],a:0,why:"A timetable → present simple."}
+]);
+
+/* ============ VOCAB: presentation ============ */
+function buildVocab(){
+  const g=document.getElementById('vocab-grid');
+  VOCAB.forEach(v=>{
+    const d=document.createElement('div');d.className='vocab';
+    d.innerHTML=`<span class="emoji">${v.e}</span>
+      <span class="word">${v.w}</span>
+      <button class="speak-btn" onclick="speak('${v.w}')">🔊</button>
+      <div class="ipa">${v.ipa} <span class="pill ${v.pos}">${v.pos}</span></div>
+      <p>${v.def}</p><p class="vn">🇻🇳 ${v.vn}</p>
+      <p class="ex">"${v.ex}" <button class="speak-btn" style="width:38px;height:38px;font-size:18px" onclick="speak(\`${v.ex}\`)">🔊</button></p>`;
+    g.appendChild(d);
+  });
+}
+
+/* ============ VOCAB: matching drag & drop ============ */
+const MATCH=[VOCAB[1],VOCAB[2],VOCAB[10],VOCAB[12],VOCAB[6]]; // crowded, queue, stranger, abroad, uncomfortable
+function buildMatch(){
+  const src=document.getElementById('drag-source');const tgt=document.getElementById('drop-target');
+  src.innerHTML='<h4>Words</h4>';tgt.innerHTML='<h4>Pictures</h4>';
+  const shuffled=[...MATCH].sort(()=>Math.random()-0.5);
+  shuffled.forEach(v=>{
+    const di=document.createElement('div');di.className='drag-item';di.textContent=v.w;di.draggable=true;di.dataset.w=v.w;
+    di.addEventListener('dragstart',e=>{di.classList.add('dragging');e.dataTransfer.setData('text',v.w);});
+    di.addEventListener('dragend',()=>di.classList.remove('dragging'));
+    src.appendChild(di);
+  });
+  MATCH.forEach(v=>{
+    const dz=document.createElement('div');dz.className='drop-zone';dz.dataset.w=v.w;
+    dz.innerHTML=`<span style="font-size:2rem">${v.e}</span> <span class="zone-label">drop here</span>`;
+    dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
+    dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+    dz.addEventListener('drop',e=>{
+      e.preventDefault();dz.classList.remove('over');
+      const w=e.dataTransfer.getData('text');
+      if(w===dz.dataset.w){
+        dz.classList.add('filled');dz.querySelector('.zone-label').textContent=w;
+        const item=[...document.querySelectorAll('.drag-item')].find(x=>x.dataset.w===w);if(item)item.remove();
+        checkMatchDone();
+      }else{
+        document.getElementById('match-fb').textContent='❌ Not that one, try again!';
+        document.getElementById('match-fb').className='feedback no';
+      }
+    });
+    tgt.appendChild(dz);
+  });
+}
+function checkMatchDone(){
+  if(document.querySelectorAll('#drop-target .filled').length===MATCH.length){
+    const fb=document.getElementById('match-fb');fb.textContent='🎉 All matched! +10 points';fb.className='feedback ok';
+    if(!fb.dataset.done){fb.dataset.done=1;addScore(10);confetti();}
+  }
+}
+function resetMatch(){document.getElementById('match-fb').textContent='';document.getElementById('match-fb').dataset.done='';buildMatch();}
+
+/* ============ VOCAB MC & GAP ============ */
+mcBlock('vocab-mc',[
+  {q:"A line of people waiting is a ___.",opts:["queue","stranger","distance"],a:0},
+  {q:"Someone you do not know is a ___.",opts:["polite","stranger","queue"],a:1},
+  {q:"When a place is full of people, it is ___.",opts:["comfortable","abroad","crowded"],a:2},
+  {q:"To be kind and say 'thank you' is to be ___.",opts:["polite","close","crowded"],a:0}
+]);
+
+function buildGap(){
+  const box=document.getElementById('vocab-gap');
+  const gaps=[
+    {s:"Please give me some personal ___ .",ans:"space",say:"Please give me some personal space."},
+    {s:"They will travel ___ next year. (another country)",ans:"abroad",say:"They will travel abroad next year."},
+    {s:"I feel ___ in a very crowded lift. (not relaxed)",ans:"uncomfortable",say:"I feel uncomfortable in a very crowded lift."}
+  ];
+  gaps.forEach((g,i)=>{
+    const d=document.createElement('div');d.className='card';d.style.background='#f7fff9';
+    d.innerHTML=`<p><b>${i+1}.</b> ${g.s} <button class="speak-btn" onclick="speak(\`${g.say}\`)">🔊</button></p>
+      <input type="text" id="gap${i}" placeholder="type the word"/>
+      <button class="btn small orange" onclick="checkGap(${i},'${g.ans}')">✅ Check</button>
+      <span class="feedback" id="gapfb${i}" style="margin-left:8px"></span>`;
+    box.appendChild(d);
+  });
+}
+function checkGap(i,ans){
+  const val=(document.getElementById('gap'+i).value||'').trim().toLowerCase();
+  const fb=document.getElementById('gapfb'+i);
+  if(val===ans){fb.textContent='✅ Yes!';fb.className='feedback ok';
+    if(!fb.dataset.done){fb.dataset.done=1;addScore(3);confetti();}}
+  else{fb.textContent='❌ Try again';fb.className='feedback no';}
+}
+
+/* ============ FLASHCARDS ============ */
+let fcI=0,flipped=false;
+function renderCard(){
+  const v=VOCAB[fcI];
+  document.getElementById('fc-emoji').textContent=v.e;
+  document.getElementById('fc-word').textContent=v.w;
+  document.getElementById('fc-def').textContent=v.def;
+  document.getElementById('fc-vn').textContent='🇻🇳 '+v.vn;
+  document.getElementById('fc-count').textContent=(fcI+1)+' / '+VOCAB.length;
+  document.getElementById('flip').classList.remove('flipped');flipped=false;
+}
+function flipCard(){flipped=!flipped;document.getElementById('flip').classList.toggle('flipped',flipped);}
+function nextCard(){fcI=(fcI+1)%VOCAB.length;renderCard();}
+function prevCard(){fcI=(fcI-1+VOCAB.length)%VOCAB.length;renderCard();}
+
+/* ============ GRAMMAR MC / GAP / ERROR ============ */
+mcBlock('gram-mc',[
+  {q:"Choose the best future form: 'Look at the sky! It ___ rain.'",opts:["is going to","leaves","does"],a:0,why:"We see evidence now → 'going to'."},
+  {q:"'The film ___ at 8 o'clock tonight.' (timetable)",opts:["will start","starts","is starting to"],a:1,why:"A schedule → present simple."},
+  {q:"'I promise I ___ help you tomorrow.'",opts:["will","am","leaves"],a:0,why:"A promise → 'will'."},
+  {q:"'I'm 100% sure. She ___ win.'",opts:["probably","definitely will","won't"],a:1,why:"100% sure → definitely."}
+]);
+
+function buildGramGap(){
+  const box=document.getElementById('gram-gap');
+  const items=[
+    {s:"Tomorrow I ___ (do) an audition. Use present continuous.",ans:["am doing","i am doing","i'm doing","'m doing"],say:"Tomorrow I am doing an audition."},
+    {s:"She ___ (go to) travel around Europe next summer.",ans:["is going to","'s going to","is going"],say:"She is going to travel around Europe next summer."},
+    {s:"Don't worry, it ___ (will) be amazing!",ans:["will","'ll"],say:"Don't worry, it will be amazing!"}
+  ];
+  items.forEach((g,i)=>{
+    const d=document.createElement('div');d.className='card';d.style.background='#f7fbff';
+    d.innerHTML=`<p><b>${i+1}.</b> ${g.s} <button class="speak-btn" onclick="speak(\`${g.say}\`)">🔊</button></p>
+      <input type="text" id="ggap${i}" placeholder="type here"/>
+      <button class="btn small orange" onclick="checkGGap(${i})">✅ Check</button>
+      <span class="feedback" id="ggapfb${i}"></span>`;
+    d.dataset.ans=JSON.stringify(g.ans);
+    box.appendChild(d);
+  });
+  window._gramGap=items;
+}
+function checkGGap(i){
+  const val=(document.getElementById('ggap'+i).value||'').trim().toLowerCase();
+  const fb=document.getElementById('ggapfb'+i);
+  const ok=window._gramGap[i].ans.some(a=>val===a.toLowerCase());
+  if(ok){fb.textContent='✅ Great!';fb.className='feedback ok';if(!fb.dataset.done){fb.dataset.done=1;addScore(3);confetti();}}
+  else{fb.textContent='❌ Almost, try again';fb.className='feedback no';}
+}
+
+mcBlock('gram-err',[
+  {q:"Find the correct sentence:",opts:["The train will leaves at six.","The train leaves at six.","The train leave at six."],a:1,why:"Timetable = present simple: leaves."},
+  {q:"Find the correct sentence:",opts:["She is going to travels abroad.","She go to travel abroad.","She is going to travel abroad."],a:2,why:"going to + base verb: travel."},
+  {q:"Find the correct sentence:",opts:["It will definitely be fun.","It will be definitely fun maybe.","It definitely fun."],a:0}
+]);
+
+/* ============ SENTENCE BUILDING ============ */
+const BUILD_WORDS=["I","am","going","to","visit","my","grandma"];
+const BUILD_ANSWER="I am going to visit my grandma";
+let builtWords=[];
+function buildSentenceGame(){
+  const area=document.getElementById('build-area');area.innerHTML='';builtWords=[];
+  document.getElementById('build-out').textContent='';
+  document.getElementById('build-fb').textContent='';
+  [...BUILD_WORDS].sort(()=>Math.random()-0.5).forEach(w=>{
+    const b=document.createElement('button');b.className='btn small orange';b.textContent=w;
+    b.onclick=()=>{builtWords.push(w);b.disabled=true;b.style.opacity=.4;document.getElementById('build-out').textContent=builtWords.join(' ');};
+    area.appendChild(b);
+  });
+}
+function checkBuild(){
+  const fb=document.getElementById('build-fb');
+  if(builtWords.join(' ')===BUILD_ANSWER){fb.textContent='🎉 Perfect sentence! +5';fb.className='feedback ok';
+    if(!fb.dataset.done){fb.dataset.done=1;addScore(5);confetti();}speak(BUILD_ANSWER);}
+  else{fb.textContent='❌ Not yet — reset and try again.';fb.className='feedback no';}
+}
+function resetBuild(){document.getElementById('build-fb').dataset.done='';buildSentenceGame();}
+
+/* ============ READING ============ */
+function buildReading(){
+  document.getElementById('reading-text').textContent=readingText;
+  mcBlock('reading-q',[
+    {q:"Where is Maya going next month?",opts:["To school","Abroad with her family","To the shop"],a:1},
+    {q:"What time does the plane leave?",opts:["Seven o'clock","Three o'clock","Nine o'clock"],a:0},
+    {q:"Why is the airport uncomfortable at first?",opts:["It is empty","It is very crowded","It is raining"],a:1},
+    {q:"What does Maya politely say to the stranger?",opts:["'Come closer!'","'Please move back a little.'","'Go away!'"],a:1,why:"She is polite. 🙂"}
+  ]);
+}
+
+/* ============ LISTENING ============ */
+function buildListening(){
+  mcBlock('listen-q',[
+    {q:"What is Tom doing tomorrow?",opts:["A swimming test","A picnic","A train ride"],a:0},
+    {q:"What time does the test start?",opts:["Seven o'clock","Nine o'clock","Ten o'clock"],a:1},
+    {q:"How will Tom probably feel?",opts:["Nervous","Sleepy","Hungry"],a:0},
+    {q:"What will his family do after?",opts:["Go abroad","Have a picnic","Go to school"],a:1}
+  ]);
+}
+
+/* ============ SPEAKING ============ */
+function buildSpeaking(){
+  const list=document.getElementById('speak-list');
+  const lines=[
+    "Please give me some personal space.",
+    "I'm going to travel abroad next year.",
+    "The train leaves at half past three.",
+    "It will definitely be a sunny day.",
+    "We wait politely in the queue."
+  ];
+  lines.forEach(l=>{
+    const d=document.createElement('div');d.className='card';d.style.background='#fff7ef';
+    d.innerHTML=`<span style="font-size:22px">🗨️ ${l}</span> <button class="speak-btn" onclick="speak(\`${l}\`)">🔊</button>
+      <button class="btn small orange" onclick="addScore(1);confetti();this.textContent='⭐ +1'">🎤 I said it!</button>`;
+    list.appendChild(d);
+  });
+}
+const TALK=[
+  {e:"✈️",q:"Where are you going to travel next year?"},
+  {e:"🌦️",q:"What will the weather be like tomorrow?"},
+  {e:"🎉",q:"What are you doing this weekend?"},
+  {e:"🚆",q:"What time does your school start?"},
+  {e:"🙂",q:"How do you stay polite in a crowded place?"}
+];
+function rollTalk(){
+  const t=TALK[Math.floor(Math.random()*TALK.length)];
+  document.getElementById('talk-card').style.display='block';
+  document.getElementById('talk-emoji').textContent=t.e;
+  document.getElementById('talk-q').textContent=t.q;
+  speak(t.q);addScore(1);
+}
+
+/* ============ WRITING ============ */
+function readPostcard(){
+  const g=id=>document.getElementById(id).value||'...';
+  const txt=`Dear Grandma. Next month I am going to travel to ${g('w1')}. The plane leaves at ${g('w2')}. I think it will be ${g('w3')}. I will definitely be ${g('w4')}. Love, ${g('w5')}.`;
+  speak(txt);
+}
+
+/* ============ WHEEL ============ */
+const WHEEL_Q=[
+  "Say a sentence with 'going to'.",
+  "What is the opposite of 'crowded'?",
+  "Use the word 'polite' in a sentence.",
+  "Make a prediction with 'will'.",
+  "What is 'abroad' in Vietnamese?",
+  "Say a timetable sentence with present simple."
+];
+function buildWheel(){
+  const svg=document.getElementById('wheel');const n=WHEEL_Q.length;const cols=['#ff5c8a','#8b5cf6','#3b9dff','#38d39f','#ffcf3f','#ff924c'];
+  let html='';
+  for(let i=0;i<n;i++){
+    const a0=(i/n)*2*Math.PI-Math.PI/2, a1=((i+1)/n)*2*Math.PI-Math.PI/2;
+    const x0=100+95*Math.cos(a0), y0=100+95*Math.sin(a0), x1=100+95*Math.cos(a1), y1=100+95*Math.sin(a1);
+    html+=`<path d="M100,100 L${x0},${y0} A95,95 0 0,1 ${x1},${y1} Z" fill="${cols[i]}" stroke="#fff" stroke-width="2"/>`;
+    const am=(a0+a1)/2, tx=100+60*Math.cos(am), ty=100+60*Math.sin(am);
+    html+=`<text x="${tx}" y="${ty}" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(${am*180/Math.PI+90},${tx},${ty})">${i+1}</text>`;
+  }
+  html+='<circle cx="100" cy="100" r="14" fill="#fff"/>';
+  svg.innerHTML=html;
+}
+let wheelRot=0;
+function spinWheel(){
+  const n=WHEEL_Q.length;
+  const turns=5+Math.floor(Math.random()*4);
+  const idx=Math.floor(Math.random()*n);
+  wheelRot+=turns*360+(360-idx*(360/n)- (360/n)/2);
+  document.getElementById('wheel').style.transform=`rotate(${wheelRot}deg)`;
+  setTimeout(()=>{
+    const box=document.getElementById('wheel-q');box.style.display='block';
+    box.innerHTML=`<p style="font-size:24px">🎯 ${WHEEL_Q[idx]}</p><button class="speak-btn" onclick="speak(\`${WHEEL_Q[idx]}\`)">🔊</button>
+      <br><button class="btn small orange" onclick="addScore(2);confetti();this.textContent='⭐ +2'">✅ I answered!</button>`;
+  },4100);
+}
+
+/* ============ MEMORY GAME ============ */
+function buildMemory(){
+  const box=document.getElementById('memory');box.innerHTML='';
+  document.getElementById('memory-fb').textContent='';
+  const pick=[VOCAB[1],VOCAB[2],VOCAB[10],VOCAB[12]]; // crowded, queue, stranger, abroad
+  let cards=[];
+  pick.forEach(v=>{cards.push({id:v.w,face:v.w});cards.push({id:v.w,face:'🇻🇳 '+v.vn});});
+  cards.sort(()=>Math.random()-0.5);
+  let open=[],matched=0;
+  cards.forEach(c=>{
+    const el=document.createElement('button');el.className='opt';el.style.textAlign='center';el.style.minHeight='70px';
+    el.textContent='❓';el.style.fontSize='24px';
+    el.onclick=()=>{
+      if(el.dataset.done||open.length===2||el.textContent!=='❓')return;
+      el.textContent=c.face;open.push({el,c});
+      if(open.length===2){
+        if(open[0].c.id===open[1].c.id&&open[0].el!==open[1].el){
+          open.forEach(o=>{o.el.dataset.done=1;o.el.classList.add('correct');});open=[];matched++;
+          addScore(2);
+          if(matched===pick.length){document.getElementById('memory-fb').textContent='🎉 You found them all!';document.getElementById('memory-fb').className='feedback ok';confetti();}
+        }else{const o=open;setTimeout(()=>{o.forEach(x=>x.el.textContent='❓');},700);open=[];}
+      }
+    };
+    box.appendChild(el);
+  });
+}
+
+/* ============ FINAL TEST ============ */
+const TEST=[
+  {q:"1. 'The train ___ at 15:30.' (timetable)",opts:["will leave","leaves","leaving"],a:1},
+  {q:"2. 'She ___ travel around Europe.' (plan)",opts:["is going to","leaves","will to"],a:0},
+  {q:"3. A line of people waiting is a ___.",opts:["stranger","queue","distance"],a:1},
+  {q:"4. To show you care about others is to ___ them.",opts:["respect","crowd","move"],a:0},
+  {q:"5. 'It's 100% sure. It ___ be great.'",opts:["definitely will","won't","probably"],a:0},
+  {q:"6. When a bus is full of people, it is ___.",opts:["comfortable","crowded","abroad"],a:1}
+];
+let testAnswers={};
+function buildTest(){
+  const box=document.getElementById('test-area');
+  TEST.forEach((it,i)=>{
+    const q=document.createElement('div');q.className='card';q.style.background='#faf7ff';
+    q.innerHTML=`<p><b>${it.q}</b></p>`;
+    it.opts.forEach((o,oi)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{testAnswers[i]=oi;[...q.querySelectorAll('.opt')].forEach(x=>x.style.background='#fff');b.style.background='#d7c7ff';};
+      q.appendChild(b);
+    });
+    box.appendChild(q);
+  });
+}
+function gradeTest(){
+  let correct=0;
+  TEST.forEach((it,i)=>{if(testAnswers[i]===it.a)correct++;});
+  const res=document.getElementById('test-result');res.style.display='block';
+  const stars=correct>=5?'⭐⭐⭐':correct>=3?'⭐⭐':'⭐';
+  res.innerHTML=`<p class="big-emoji">${correct>=5?'🏆':'🎈'}</p><h2>You got ${correct} / ${TEST.length}!</h2><p style="font-size:2rem">${stars}</p><p>${correct>=5?'Amazing work, superstar!':'Great try! Review and play again!'}</p>`;
+  if(!res.dataset.done){res.dataset.done=1;addScore(correct*3);}
+  confetti();
+}
+
+/* ============ CERTIFICATE ============ */
+function makeCert(){
+  const name=(document.getElementById('cert-name').value||'').trim();
+  if(!name){alert('Please type your name first! 😊');return;}
+  document.getElementById('cert-show').textContent=name;
+  document.getElementById('cert-score').textContent=score;
+  const pct=Math.round(visited.size/SECTIONS.length*100);
+  document.getElementById('cert-prog').textContent=pct;
+  document.getElementById('cert-stars').textContent=score>=60?'⭐⭐⭐⭐⭐':score>=40?'⭐⭐⭐⭐':score>=20?'⭐⭐⭐':'⭐⭐';
+  document.getElementById('cert-box').style.display='block';
+  confetti();speak('Congratulations '+name+'! You finished the lesson!');
+}
+
+/* ============ SUMMARY ============ */
+function buildSummary(){
+  document.getElementById('sum-vocab').innerHTML=VOCAB.map(v=>`<span class="pill ${v.pos}" style="margin:3px;display:inline-block">${v.w}</span>`).join(' ');
+}
+
+/* ============ INIT ============ */
+buildNav();buildVocab();buildMatch();buildGap();renderCard();
+buildGramGap();buildSentenceGame();buildReading();buildListening();
+buildSpeaking();buildWheel();buildMemory();buildTest();buildSummary();
+visited.add('s-intro');updateProgress();
+</script>
+</body>
+</html>
